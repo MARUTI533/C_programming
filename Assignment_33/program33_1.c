@@ -1,0 +1,58 @@
+/*
+
+  Q.Write a recursive program which display below pattern.
+
+*/
+
+//////////////////////////////////////////////////////////
+//
+//  Function name: rdisplay
+//  Description  : acceppt the value of user and peint that values *.
+//  Input        : int
+//  Output       : int
+//  Author       : Maruti Kondiba waghmode
+//  Date         : 05/12/2026
+//
+//
+//////////////////////////////////////////////////////////
+
+#include <stdio.h>
+#include <stdlib.h>
+
+void idisplay(int ino)
+{
+  int icnt = 0;
+
+  icnt = 1;
+  while (icnt <= ino)
+  {
+    printf("*\t");
+    icnt++;
+  }
+}
+
+void rdisplay(int ino)
+{
+  static int icnt = 1;
+
+  if (icnt <= ino)
+  {
+    printf("*\t");
+    icnt++;
+    rdisplay(ino);
+  }
+}
+
+int main()
+{
+  int ivalue = 0;
+
+  printf("enter the value:\n");
+  scanf("%d", &ivalue);
+
+  // idisplay(ivalue);
+
+  rdisplay(ivalue);
+
+  return EXIT_SUCCESS;
+}
